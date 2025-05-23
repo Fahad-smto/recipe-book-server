@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const app = express();
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const port = process.env.PORT || 3000;
 require('dotenv').config()
 
@@ -31,6 +31,43 @@ async function run() {
         // Send a ping to confirm a successful connection
 
         const recipeCollection = client.db('recipeDB').collection('recipes')
+
+
+        app.get('/my-recipes/:email', async (req, res) => {
+            const email = req.params.email;
+            const userRecipes = await recipeCollection.find({ userEmail: email }).toArray();
+            res.send(userRecipes);
+        });
+
+        app.get('/recipes/:id',async(req,res)=>{
+            const id =req.params.id;
+            const result =await recipeCollection.findOne({_id:new ObjectId(id)});
+            res.send(result);
+        })
+
+
+        app.delete('/recipes/:id', async (req, res) => {
+            const id = req.params.id;
+            const result = await recipeCollection.deleteOne({ _id: new ObjectId(id) });
+            res.send(result);
+        });
+
+
+
+        app.get('/recipes/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) };
+            const recipe = await recipeCollection.findOne(query);
+            res.send(recipe);
+        });
+
+
+
+        app.get('/recipes', async (req, res) => {
+            const result = await recipeCollection.find().toArray();
+            res.send(result);
+        })
+
 
         app.post('/recipes', async (req, res) => {
             const newRecipes = req.body;
