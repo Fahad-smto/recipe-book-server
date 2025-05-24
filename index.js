@@ -39,10 +39,16 @@ async function run() {
             res.send(userRecipes);
         });
 
-        app.get('/recipes/:id',async(req,res)=>{
-            const id =req.params.id;
-            const result =await recipeCollection.findOne({_id:new ObjectId(id)});
+        app.get('/recipes/:id', async (req, res) => {
+            const id = req.params.id;
+            const result = await recipeCollection.findOne({ _id: new ObjectId(id) });
             res.send(result);
+        })
+
+
+        app.get('/recipes-top', async (req, res) => {
+            const topRecipes = await recipeCollection.find({}).sort({ likeCount: -1 }).limit(6).toArray();
+            res.send(topRecipes);
         })
 
 
@@ -51,6 +57,25 @@ async function run() {
             const result = await recipeCollection.deleteOne({ _id: new ObjectId(id) });
             res.send(result);
         });
+
+
+        app.put('/recipes/:id', async (req, res) => {
+            const id = req.params.id;
+            const updatedData = req.body;
+
+            const filter = { _id: new ObjectId(id) };
+            const updateDoc = {
+                $set: {
+                    title: updatedData.title,
+                    cuisine: updatedData.cuisine,
+                    prepTime: updatedData.prepTime
+                }
+            };
+
+            const result = await recipeCollection.updateOne(filter, updateDoc);
+            res.send(result);
+        });
+
 
 
 
