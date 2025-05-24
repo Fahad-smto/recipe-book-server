@@ -46,7 +46,7 @@ async function run() {
         })
 
 
-        app.get('/recipes-top', async (req, res) => {
+        app.get('/recipes/top', async (req, res) => {
             const topRecipes = await recipeCollection.find({}).sort({ likeCount: -1 }).limit(6).toArray();
             res.send(topRecipes);
         })
