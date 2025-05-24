@@ -32,12 +32,16 @@ async function run() {
 
         const recipeCollection = client.db('recipeDB').collection('recipes')
 
+    // recipe email
+
 
         app.get('/my-recipes/:email', async (req, res) => {
             const email = req.params.email;
             const userRecipes = await recipeCollection.find({ userEmail: email }).toArray();
             res.send(userRecipes);
         });
+
+        // recipe id
 
         app.get('/recipes/:id', async (req, res) => {
             const id = req.params.id;
@@ -46,11 +50,15 @@ async function run() {
         })
 
 
+        // top recipe
+
         app.get('/recipes-top', async (req, res) => {
             const topRecipes = await recipeCollection.find({}).sort({ likeCount: -1 }).limit(6).toArray();
             res.send(topRecipes);
         })
-
+  
+ 
+        // recipe delete
 
         app.delete('/recipes/:id', async (req, res) => {
             const id = req.params.id;
@@ -58,7 +66,8 @@ async function run() {
             res.send(result);
         });
 
-
+        // recipe update
+ 
         app.put('/recipes/:id', async (req, res) => {
             const id = req.params.id;
             const updatedData = req.body;
@@ -77,6 +86,8 @@ async function run() {
 
 
 
+        // recipes id
+
         app.get('/recipes/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) };
@@ -84,13 +95,15 @@ async function run() {
             res.send(recipe);
         });
 
-
+    
+        // recipe get
 
         app.get('/recipes', async (req, res) => {
             const result = await recipeCollection.find().toArray();
             res.send(result);
         })
 
+        // recipe post
 
         app.post('/recipes', async (req, res) => {
             const newRecipes = req.body;
