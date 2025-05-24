@@ -48,7 +48,7 @@ async function run() {
 
         app.get('/recipes-top', async (req, res) => {
             const topRecipes = await recipeCollection.find({}).sort({ likeCount: -1 }).limit(6).toArray();
-            res.send(topRecipes);
+             
         })
 
 
@@ -62,7 +62,6 @@ async function run() {
         app.put('/recipes/:id', async (req, res) => {
             const id = req.params.id;
             const updatedData = req.body;
-
             const filter = { _id: new ObjectId(id) };
             const updateDoc = {
                 $set: {
@@ -71,7 +70,6 @@ async function run() {
                     prepTime: updatedData.prepTime
                 }
             };
-
             const result = await recipeCollection.updateOne(filter, updateDoc);
             res.send(result);
         });
